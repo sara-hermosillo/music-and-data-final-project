@@ -2,6 +2,8 @@
 
 A visual-novel game for the Music 128 final project. The player writes a song the way one of three centuries' music machines did, then watches it turn into data.
 
+**▶ Play it live:** https://sara-hermosillo.github.io/music-and-data-final-project/
+
 | Century | Machine | What the player does |
 |---|---|---|
 | 18th | Musical dice game | Rolls two dice for each of 16 bars of a minuet |
@@ -14,8 +16,8 @@ After each choice, the Guide explains its history, popularity and math, using ma
 
 The game is a static web page with no build step, server or API key.
 
+- **Online:** open the [live site](https://sara-hermosillo.github.io/music-and-data-final-project/), hosted on GitHub Pages from the `main` branch.
 - **Locally:** open `index.html` in a browser. If your browser blocks local files, run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
-- **GitHub Pages:** push this folder to a repository, then in **Settings → Pages** choose the `main` branch and the root folder. The game will be live at `https://<your-username>.github.io/<repo-name>/`.
 
 Turn your sound on. Browsers only allow audio after the first click, so the game starts making sound once you press Next.
 
