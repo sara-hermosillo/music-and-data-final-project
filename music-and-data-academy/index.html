@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music and Data Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="game">
+  <div class="top"><div class="logo">Music <b>&amp;</b> Data Academy</div><button class="vtog" id="vtog" aria-pressed="true">Voices: on</button><div class="dots" id="dots" aria-hidden="true"></div></div>
+  <div class="px1 notch" style="--n:12px"><div class="px2 notch" style="--n:9px"><div class="screen notch" style="--n:6px">
+    <div class="view" id="view"><section class="stage" id="stage">
+      <div class="marquee" id="marquee" hidden>MUSIC AND DATA ACADEMY<small>A Music 128 final project</small></div>
+      <div class="cast" id="cast"></div><div class="fx" id="fx" aria-hidden="true"></div>
+    </section>
+      <div class="dlg" id="dlg" role="button" tabindex="0" aria-live="polite" aria-label="Dialogue: click to show the whole line"><span class="who" id="who"></span><p id="line"></p><span class="more" id="more"></span></div></div>
+    <section class="panel" id="panel"></section>
+    <nav class="nav"><button class="btn soft" id="back">← Back</button><span class="step" id="step"></span><button class="btn go" id="next">Next →</button></nav>
+  </div></div></div>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
