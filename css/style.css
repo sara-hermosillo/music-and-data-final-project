@@ -169,3 +169,7 @@ body{background:#231d30 repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 
 .step .n,.who .n,.exk .n,.logo .n,.vtog .n,.marquee .n{font-size:1.35em;line-height:1}
 .u,.u .n{color:#2f62c9;font-weight:800}
 dd.u{color:#2f62c9}
+
+.holecount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px;font-weight:800;font-size:16px}.holecount b{font:800 30px/1 Nunito,system-ui,sans-serif}.holecount .hn{font-size:14px;font-weight:700;color:var(--coral)}
+
+.mini[data-k]{transition:border-color .2s,background .2s}.mini[data-k]:hover,.mini[data-k]:focus-visible{border-color:var(--coral);background:#fff6f5;outline:none}

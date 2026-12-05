@@ -15,46 +15,49 @@ function person(coat,hair,extraBack,extraFront,smile,skin,eyes){
   <path d="${smile||'M89 129 Q100 137 111 129'}" fill="none" stroke="${EYE}" stroke-width="3" stroke-linecap="round"/>${extraFront||''}`;
 }
 const curls=(pts,r,c)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const ARM=(c,sk,b)=>b?`<path d="M150 206 Q182 184 186 140" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="187" cy="131" r="11" fill="${sk}"/>`
+  :`<path d="M150 206 Q178 176 178 130" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="178" cy="122" r="11" fill="${sk}"/>`;
+const WAVE={guide:['#14998a',SKIN],hist:['#8c2f39',SKIN],data:['#3d6cc4',SKIN],gsi:['#e8b730',TAN]};
 const CHAR={
-  guide:{name:'Guide',c:'var(--guide)',svg:()=>person('#14998a',
+  guide:{name:'Guide',c:'var(--guide)',svg:x=>person('#14998a',
     `<path d="M60 108 C58 66 142 64 140 106 C128 86 90 80 60 108Z" fill="#4a3226"/>`,'',
-    `<path d="M86 178 L100 206 L114 178Z" fill="#f4f1e8"/><path d="M150 206 Q178 176 178 130" fill="none" stroke="#14998a" stroke-width="20" stroke-linecap="round"/><circle cx="178" cy="122" r="11" fill="${SKIN}"/>`,
+    `<path d="M86 178 L100 206 L114 178Z" fill="#f4f1e8"/>`+(x??ARM('#14998a',SKIN,0)),
     'M86 127 Q100 142 114 127')},
   guideL:{name:'Guide',c:'var(--guide)',svg:()=>person('#14998a',
     `<path d="M60 108 C58 66 142 64 140 106 C128 86 90 80 60 108Z" fill="#4a3226"/>`,'',
     `<path d="M86 178 L100 206 L114 178Z" fill="#f4f1e8"/><path d="M58 112 C56 52 144 52 142 112" fill="none" stroke="#2a2a2a" stroke-width="7"/><rect x="48" y="98" width="16" height="30" rx="5" fill="#ff5a4e"/><rect x="136" y="98" width="16" height="30" rx="5" fill="#ff5a4e"/>`,
     'M84 126 Q100 146 116 126','',`<path d="M79 115 Q86 106 93 115" fill="none" stroke="${EYE}" stroke-width="3.5" stroke-linecap="round"/><path d="M107 115 Q114 106 121 115" fill="none" stroke="${EYE}" stroke-width="3.5" stroke-linecap="round"/>`)},
-  hist:{name:'History professor',c:'var(--hist)',svg:()=>person('#8c2f39',
+  hist:{name:'History professor',c:'var(--hist)',svg:(x='')=>person('#8c2f39',
     `<g stroke="#c9c9c4" stroke-width="1.5">`+curls([[62,108],[64,92],[73,79],[86,71],[100,68],[114,71],[127,79],[136,92],[138,108]],12,'#f3f3f1')+curls([[80,84],[96,81],[112,83],[124,92]],8,'#f8f8f6')+`</g>`,'',
     `<path d="M84 178 L100 216 L116 178Z" fill="#f7f4ee"/><path d="M84 177 L100 216 L91 226 L70 190Z" fill="#6c222b"/><path d="M116 177 L100 216 L109 226 L130 190Z" fill="#6c222b"/>
      <circle cx="100" cy="248" r="3.5" fill="#e6b83a"/><circle cx="100" cy="266" r="3.5" fill="#e6b83a"/><circle cx="61" cy="122" r="3" fill="#e6b83a"/><circle cx="139" cy="122" r="3" fill="#e6b83a"/>
-     <g transform="rotate(-12 135 245)"><rect x="104" y="226" width="58" height="40" rx="4" fill="#3b5b92"/><rect x="108" y="230" width="50" height="32" rx="2" fill="none" stroke="#f4f1e8" stroke-width="2"/></g>`)},
-  data:{name:'Data professor',c:'var(--data)',svg:()=>person('#3d6cc4',
+     <g transform="rotate(-12 135 245)"><rect x="104" y="226" width="58" height="40" rx="4" fill="#3b5b92"/><rect x="108" y="230" width="50" height="32" rx="2" fill="none" stroke="#f4f1e8" stroke-width="2"/></g>`+x)},
+  data:{name:'Data professor',c:'var(--data)',svg:(x='')=>person('#3d6cc4',
     curls([[62,104],[66,88],[76,76],[90,68],[104,66],[118,70],[130,78],[136,92],[139,106]],13,'#6b4423')+curls([[80,84],[96,80],[112,82],[124,90]],9,'#7d5230'),'',
     `<circle cx="86" cy="113" r="11" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="114" cy="113" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M97 113h6M75 111l-14-3M125 111l14-3" stroke="#333" stroke-width="2.5"/>
      <path d="M80 179 Q100 196 120 179" fill="none" stroke="#2c5199" stroke-width="9" stroke-linecap="round"/>${[60,76,124,140].map(x=>`<path d="M${x} 214 V300" stroke="#3561b4" stroke-width="3"/>`).join('')}
-     <rect x="96" y="220" width="70" height="48" rx="6" fill="#20242c"/><rect x="106" y="248" width="9" height="12" fill="#ff5a4e"/><rect x="120" y="238" width="9" height="22" fill="#e6b83a"/><rect x="134" y="230" width="9" height="30" fill="#5fd0a6"/><rect x="148" y="242" width="9" height="18" fill="#7aa7ff"/>`)},
-  gsi:{name:'GSI',c:'var(--gsi)',svg:()=>person('#e8b730',
+     <rect x="96" y="220" width="70" height="48" rx="6" fill="#20242c"/><rect x="106" y="248" width="9" height="12" fill="#ff5a4e"/><rect x="120" y="238" width="9" height="22" fill="#e6b83a"/><rect x="134" y="230" width="9" height="30" fill="#5fd0a6"/><rect x="148" y="242" width="9" height="18" fill="#7aa7ff"/>`+x)},
+  gsi:{name:'GSI',c:'var(--gsi)',svg:(x='')=>person('#e8b730',
     curls([[58,112],[60,94],[68,80],[80,70],[94,64],[108,64],[122,70],[132,80],[140,94],[142,112]],14,'#4e3220')+curls([[76,86],[92,80],[108,80],[124,86]],10,'#5e3d27'),'',
     `<path d="M84 178 L100 210 L116 178Z" fill="#f7f4ee"/><path d="M84 176 L100 210 L90 218 L68 188Z" fill="#c9971c"/><path d="M116 176 L100 210 L110 218 L132 188Z" fill="#c9971c"/>
      <rect x="62" y="226" width="26" height="22" rx="3" fill="none" stroke="#8a6512" stroke-width="2" stroke-dasharray="3 3"/><rect x="112" y="226" width="26" height="22" rx="3" fill="none" stroke="#8a6512" stroke-width="2" stroke-dasharray="3 3"/>
      <circle cx="75" cy="232" r="2.5" fill="#8a6512"/><circle cx="125" cy="232" r="2.5" fill="#8a6512"/><path d="M100 212 V300" stroke="#c9971c" stroke-width="2"/>
-     <path d="M100 196 L100 236" stroke="#3c8d3f" stroke-width="3"/><rect x="88" y="234" width="24" height="30" rx="4" fill="#fff"/><rect x="92" y="240" width="16" height="4" fill="#3c8d3f"/>`,'',TAN)}
+     <path d="M100 196 L100 236" stroke="#3c8d3f" stroke-width="3"/><rect x="88" y="234" width="24" height="30" rx="4" fill="#fff"/><rect x="92" y="240" width="16" height="4" fill="#3c8d3f"/>`+x,'',TAN)}
 };
 const SPR={};
 const vecOf=(k,cls)=>`<svg viewBox="0 0 200 320" class="${cls}" role="img" aria-label="${CHAR[k].name}">${CHAR[k].svg()}</svg>`;
 const svgOf=(k,cls='')=>SPR[k]?`<img src="${SPR[k]}" class="spr ${cls}" alt="${CHAR[k].name}" width="72" height="115">`:vecOf(k,cls);
-function pixelate(k){return new Promise(res=>{
-  const body=CHAR[k].svg(),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" width="200" height="320">${body}</svg>`;
+function pixelate(k,x,key){return new Promise(res=>{
+  const body=CHAR[k].svg(x),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" width="200" height="320">${body}</svg>`;
   const pal=[...new Set((body.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)||[]).map(h=>h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h))].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
   const img=new Image();img.onerror=()=>res();
   img.onload=()=>{try{const W=72,H=115,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0,W,H);
     const d=g.getImageData(0,0,W,H),a=d.data,on=new Uint8Array(W*H);
     for(let i=0;i<W*H;i++){const o=i*4;if(a[o+3]<120){a[o+3]=0;continue}on[i]=1;a[o+3]=255;let best=0,bd=1e9;
-      pal.forEach((q,j)=>{const dd=(a[o]-q[0])**2+(a[o+1]-q[1])**2+(a[o+2]-q[2])**2;if(dd<bd){bd=dd;best=j}});[a[o],a[o+1],a[o+2]]=pal[best]}
+      const sat=Math.max(a[o],a[o+1],a[o+2])-Math.min(a[o],a[o+1],a[o+2]);pal.forEach((q,j)=>{const qs=Math.max(...q)-Math.min(...q),dd=(a[o]-q[0])**2+(a[o+1]-q[1])**2+(a[o+2]-q[2])**2+2*(sat-qs)**2;if(dd<bd){bd=dd;best=j}});[a[o],a[o+1],a[o+2]]=pal[best]}
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(on[i])continue;
       if((x>0&&on[i-1])||(x<W-1&&on[i+1])||(y>0&&on[i-W])||(y<H-1&&on[i+W])){const o=i*4;a[o]=21;a[o+1]=18;a[o+2]=28;a[o+3]=255}}
-    g.putImageData(d,0,0);SPR[k]=c.toDataURL()}catch(e){}res()};
+    g.putImageData(d,0,0);SPR[key||k]=c.toDataURL()}catch(e){}res()};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);})}
 
 /* ================= music data ================= */
@@ -224,7 +227,11 @@ S.welcome={bg:'building',cast:['guide'],who:'guide',line:()=>'WELCOME!! You made
 S.instructions={bg:'building',cast:['guide'],who:'guide',line:()=>'This is the final project for Music 128. Press Next to keep going and Back to change an answer. I\'ll remember everything you pick.',
  panel:()=>`<h2>How to play</h2><ol class="steps"><li><b>Pick a century</b> and make music with that century's machine.</li><li><b>Set the numbers</b>: tempo, tuning, instrument, and how you want to watch your song being made.</li><li><b>Watch your song as data</b> while it plays for the first time.</li><li><b>Listen back</b> and hear what the professors think.</li></ol><p class="tip">Click the dialogue box to skip the typing. Arrow keys work too.</p>`};
 S.first={bg:'building',cast:['guide'],who:'guide',line:()=>'LET\'S WRITE YOUR FIRST SONG! Come inside and meet the people who\'ll help you.',
- panel:()=>`<h2>Your helpers</h2><div class="cast-cards">${[['hist','Introduces each century and its machine'],['data','Tempo, tuning and the data view'],['gsi','Hints, lyrics and honest feedback'],['guide','Shows you around']].map(([k,r])=>`<div class="mini">${svgOf(k)}<div><b>${CHAR[k].name}</b><span>${r}</span></div></div>`).join('')}</div>`};
+ panel:()=>`<h2>Your helpers</h2><div class="cast-cards">${[['hist','Introduces each century and its machine'],['data','Tempo, tuning and the data view'],['gsi','Hints, lyrics and honest feedback'],['guide','Shows you around']].map(([k,r])=>`<div class="mini" data-k="${k}" tabindex="0">${svgOf(k)}<div><b>${CHAR[k].name}</b><span>${r}</span></div></div>`).join('')}</div><p class="tip">Hover over a helper to say hi.</p>`,
+ bind:()=>panel.querySelectorAll('.mini[data-k]').forEach(m=>{const k=m.dataset.k,img=m.querySelector('img');if(!img||!SPR[k+'W1'])return;let t=null,f=0;
+  const on=()=>{if(t)return;img.src=SPR[k+'W1'];if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=1;return}t=setInterval(()=>{f^=1;img.src=SPR[k+(f?'W2':'W1')]},260)};
+  const off=()=>{if(t&&t!==1)clearInterval(t);t=null;f=0;img.src=SPR[k]};
+  m.addEventListener('pointerenter',on);m.addEventListener('pointerleave',off);m.addEventListener('focus',on);m.addEventListener('blur',off)})};
 S.era={bg:'hall',cast:['hist'],who:'hist',line:()=>'Choose a time period. Every century built a different machine for making music, and each one gives you a different job.',
  panel:()=>`<h2>Choose a time period</h2><p class="lead">You can come back and try another one at the end.</p><div class="cards" role="radiogroup" aria-label="Time period">${[
   ['dice','18th century','Musical dice game','Roll dice to pick bars from a composer\'s table. Chance does the composing.'],
@@ -261,11 +268,12 @@ function bDice(){
 function pRoll(){
   let g='<div class="lab hd">Pitch</div>';for(let s=0;s<32;s++)g+=`<div class="hd">${s%4===0?s+1:''}</div>`;for(let r=0;r<ROWS.length;r++){g+=`<div class="lab">${nm(ROWS[r])}</div>`;for(let s=0;s<32;s++)g+=`<button class="cell${s%4===0?' beat':''}${st.roll.includes(r*32+s)?' on':''}" data-c="${r*32+s}" aria-label="${nm(ROWS[r])} step ${s+1}" aria-pressed="${st.roll.includes(r*32+s)}"></button>`}
   return`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Punch your piano roll</h2><div class="row">${playBtn()}${hintBtn()}</div></div>
-  <div class="rollwrap"><div class="roll" id="roll">${g}</div></div><div class="axcap">Time (step number, each step is half a beat) →</div>
+  <div class="holecount" aria-live="polite">Holes punched: <b id="holes" class="u">${st.roll.length}</b><span class="hn" id="holesNote">${holesNote()}</span></div><div class="rollwrap"><div class="roll" id="roll">${g}</div></div><div class="axcap">Time (step number, each step is half a beat) →</div>
   <div class="row" style="margin-top:12px"><button class="btn sm" id="sample">Load a sample roll</button><button class="btn sm" id="rand">Punch at random</button><button class="btn sm soft" id="clear">Clear</button>
   <label class="switch" style="margin-left:auto"><input type="checkbox" id="fast"${st.fast?' checked':''}> Nancarrow mode (3× speed)</label></div>
-  <p class="tip">${st.roll.length} holes punched${st.roll.length<6?' · punch at least 6 to continue':''}. Holes next to each other in a row join into one longer note, just like a real roll.</p>`;
+  <p class="tip">Holes next to each other in a row join into one longer note, just like a real roll.</p>`;
 }
+function holesNote(){const n=st.roll.length;return n<6?`Punch at least ${6-n} more to continue`:''}
 function bRoll(){
   const roll=$('#roll');let painting=null;
   const set=(c,on)=>{const k=+c.dataset.c,has=st.roll.includes(k);if(on&&!has)st.roll.push(k);if(!on&&has)st.roll=st.roll.filter(x=>x!==k);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)};
@@ -280,7 +288,7 @@ function bRoll(){
   $('#fast').onchange=e=>{st.fast=e.target.checked;save()};
   previewBind(()=>st.roll.length?songRoll(true):null,()=>{const p=playing;if(!p||p.song.kind!=='roll')return;const step=Math.floor(beatNow()/p.song.sb);
     roll.querySelectorAll('.ph').forEach(c=>c.classList.remove('ph'));if(step>=0&&step<32)for(let r=0;r<ROWS.length;r++)roll.querySelector(`[data-c="${r*32+step}"]`)?.classList.add('ph')},()=>roll.querySelectorAll('.ph').forEach(c=>c.classList.remove('ph')));
-  function tipRefresh(){const t=panel.querySelector('.tip');if(t)t.textContent=`${st.roll.length} holes punched${st.roll.length<6?' · punch at least 6 to continue':''}. Holes next to each other in a row join into one longer note, just like a real roll.`;nav()}
+  function tipRefresh(){const h=$('#holes'),n=$('#holesNote');if(h)h.textContent=st.roll.length;if(n)n.textContent=holesNote();nav()}
 }
 function pAI(){
   const rm=rollMelody().length>2,s=st.ai.stats;
@@ -415,7 +423,7 @@ const EXPLAIN={
          {k:'The reference',b:['Today an octave is a ratio of 2, split into 12 equal steps','The reference is A4 = 440 Hz; a piano runs from 27.5 Hz to 4,186 Hz'],r:'10/7 slides, slide 13 · 9/22 slides, slide 6'},
          {k:'The math, for your A',b:[`MIDI note number <code>p = 69 + 12 × log₂(f ÷ 440)</code>`,`Your A: p = ⟦${pm.toFixed(2)}⟧${f===440?', exactly the reference':`, ⟦${Math.abs(cents)} cents flat⟧ (100 cents = 1 semitone)`}`,'For comparison, an orchestra at A = 442 is 69.08: 8 cents sharp'],r:'10/7 slides, slide 13'}]},
    {title:`Instrument: ${INST[st.inst]}`,line:`You picked the ⟦${INST[st.inst]}⟧. What makes it sound different from the others? Its harmonics.`,
-    pts:[{k:'History',b:['Pythagoras’ string ratios also live inside a single sound, as faint overtones','Those harmonics are why a clarinet sounds different from a violin or a bell','The class watched Leonard Bernstein explain the harmonic series'],r:'Sept 3 slides'},
+    pts:[{k:'History',b:['Pythagoras’ string ratios also live inside a single sound, as faint overtones','Those harmonics are why a clarinet sounds different from a violin or a bell'],r:'Sept 3 slides'},
          {k:'Important research',b:['Grey (1977): listeners agree on a shared “timbre space” whose axes are roughly brightness and attack','Pianos are struck and decay; organs hold and sustain'],r:'9/22 slides, slide 9'},
          {k:'Pitch vs. timbre',b:['Pitch comes from where the harmonics are','Timbre comes from how much energy each one has'],r:'10/7 slides, slide 11'},
          {k:'In this game',b:{organ:['Adds four pure tones at 1×, 2×, 3× and 4× the note’s frequency, and holds them','That is what a pipe organ does “in wood and air”'],harpsichord:['Starts from a bright, buzzy wave full of harmonics','Fades quickly, like a plucked string'],piano:['Uses a soft wave with only a few weak harmonics','Decays slowly, like a struck string']}[st.inst],r:st.inst==='organ'?'9/1 slides, slide 13':''}]},
@@ -578,5 +586,5 @@ $('#next').onclick=()=>{const sc=S[flow()[st.i]];
 $('#back').onclick=()=>{if(ex===null){go(st.i-1);return}if(ex>0){ex--;showExplain();return}ex=null;stage();renderPanel();nav()};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,.cell,.roll'))return;if(e.key==='ArrowRight'&&!$('#next').disabled&&!$('#next').hidden)$('#next').click();if(e.key==='ArrowLeft'&&!$('#back').disabled)$('#back').click()});
 (function loop(){if(playing){if(frameHook)frameHook();if(ctx.currentTime>playing.end+.6){const p=playing;playing=null;live.clear();if(p.onEnd)p.onEnd(false)}}requestAnimationFrame(loop)})();
-Promise.all(Object.keys(CHAR).map(pixelate)).then(()=>go(0));
+Promise.all([...Object.keys(CHAR).map(k=>pixelate(k)),...Object.entries(WAVE).flatMap(([k,[c,sk]])=>[pixelate(k,ARM(c,sk,0),k+'W1'),pixelate(k,ARM(c,sk,1),k+'W2')])]).then(()=>go(0));
 }
