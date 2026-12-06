@@ -15,18 +15,25 @@ function person(coat,hair,extraBack,extraFront,smile,skin,eyes){
   <path d="${smile||'M89 129 Q100 137 111 129'}" fill="none" stroke="${EYE}" stroke-width="3" stroke-linecap="round"/>${extraFront||''}`;
 }
 const curls=(pts,r,c)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const BF='#8a5a35',BY='#f2c230';
+function BEAR(extra='',eyes,smile){const F=BF,F2='#6f4527',M='#e6c79f',Y=BY,Y2='#c99a1a',E='#2a2a2a';
+  return `<ellipse cx="100" cy="316" rx="70" ry="5" fill="rgba(0,0,0,.28)"/>
+  <path d="M36 320 C36 230 52 176 100 176 C148 176 164 230 164 320Z" fill="${Y}"/>
+  <path d="M40 296 H160 V320 H40Z" fill="${Y2}"/><path d="M78 178 Q100 196 122 178" fill="none" stroke="${Y2}" stroke-width="10" stroke-linecap="round"/>
+  <text x="96" y="262" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="38" fill="#1f3a7a">128</text>
+  <rect x="78" y="138" width="44" height="44" rx="14" fill="${F}"/>
+  <circle cx="66" cy="78" r="17" fill="${F}"/><circle cx="134" cy="78" r="17" fill="${F}"/><circle cx="66" cy="78" r="8" fill="${F2}"/><circle cx="134" cy="78" r="8" fill="${F2}"/>
+  <circle cx="100" cy="110" r="42" fill="${F}"/>
+  <ellipse cx="100" cy="128" rx="22" ry="15" fill="${M}"/><ellipse cx="100" cy="119" rx="8" ry="5.5" fill="${E}"/>
+  ${eyes||`<circle cx="84" cy="102" r="4" fill="${E}"/><circle cx="116" cy="102" r="4" fill="${E}"/>`}
+  <path d="${smile||'M91 131 Q100 139 109 131'}" fill="none" stroke="${E}" stroke-width="3" stroke-linecap="round"/>${extra}`}
 const ARM=(c,sk,b)=>b?`<path d="M150 206 Q182 184 186 140" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="187" cy="131" r="11" fill="${sk}"/>`
   :`<path d="M150 206 Q178 176 178 130" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><circle cx="178" cy="122" r="11" fill="${sk}"/>`;
-const WAVE={guide:['#14998a',SKIN],hist:['#8c2f39',SKIN],data:['#3d6cc4',SKIN],gsi:['#e8b730',TAN]};
+const WAVE={guide:[BY,BF],hist:['#8c2f39',SKIN],data:['#3d6cc4',SKIN],gsi:['#e8b730',TAN]};
 const CHAR={
-  guide:{name:'Guide',c:'var(--guide)',svg:x=>person('#14998a',
-    `<path d="M60 108 C58 66 142 64 140 106 C128 86 90 80 60 108Z" fill="#4a3226"/>`,'',
-    `<path d="M86 178 L100 206 L114 178Z" fill="#f4f1e8"/>`+(x??ARM('#14998a',SKIN,0)),
-    'M86 127 Q100 142 114 127')},
-  guideL:{name:'Guide',c:'var(--guide)',svg:()=>person('#14998a',
-    `<path d="M60 108 C58 66 142 64 140 106 C128 86 90 80 60 108Z" fill="#4a3226"/>`,'',
-    `<path d="M86 178 L100 206 L114 178Z" fill="#f4f1e8"/><path d="M58 112 C56 52 144 52 142 112" fill="none" stroke="#2a2a2a" stroke-width="7"/><rect x="48" y="98" width="16" height="30" rx="5" fill="#ff5a4e"/><rect x="136" y="98" width="16" height="30" rx="5" fill="#ff5a4e"/>`,
-    'M84 126 Q100 146 116 126','',`<path d="M79 115 Q86 106 93 115" fill="none" stroke="${EYE}" stroke-width="3.5" stroke-linecap="round"/><path d="M107 115 Q114 106 121 115" fill="none" stroke="${EYE}" stroke-width="3.5" stroke-linecap="round"/>`)},
+  guide:{name:'Guide',c:'var(--guide)',svg:x=>BEAR(x??ARM(BY,BF,0))},
+  guideL:{name:'Guide',c:'var(--guide)',svg:()=>BEAR(`<path d="M54 112 C50 46 150 46 146 112" fill="none" stroke="#2a2a2a" stroke-width="7"/><rect x="42" y="96" width="17" height="32" rx="5" fill="#ff5a4e"/><rect x="141" y="96" width="17" height="32" rx="5" fill="#ff5a4e"/>`,
+    `<path d="M77 104 Q84 96 91 104" fill="none" stroke="#2a2a2a" stroke-width="3.5" stroke-linecap="round"/><path d="M109 104 Q116 96 123 104" fill="none" stroke="#2a2a2a" stroke-width="3.5" stroke-linecap="round"/>`,'M89 130 Q100 142 111 130')},
   hist:{name:'History professor',c:'var(--hist)',svg:(x='')=>person('#8c2f39',
     `<g stroke="#c9c9c4" stroke-width="1.5">`+curls([[62,108],[64,92],[73,79],[86,71],[100,68],[114,71],[127,79],[136,92],[138,108]],12,'#f3f3f1')+curls([[80,84],[96,81],[112,83],[124,92]],8,'#f8f8f6')+`</g>`,'',
     `<path d="M84 178 L100 216 L116 178Z" fill="#f7f4ee"/><path d="M84 177 L100 216 L91 226 L70 190Z" fill="#6c222b"/><path d="M116 177 L100 216 L109 226 L130 190Z" fill="#6c222b"/>
